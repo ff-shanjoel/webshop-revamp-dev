@@ -164,7 +164,9 @@ cards → help band **with a contact form** (phone/email as a small line under i
 The 8 categories (collection handles): `entrance-matting` (auto by type), `tactiles-accessibility`,
 `trims` (shown as Trims & Profiles), `movement-joints`, `wall-corner-protection` (auto by type),
 `car-park-site-safety`, `floor-finishes`, `stock-clearance`. Empty categories show
-"Coming soon · ask us" and the collection page offers a quote.
+"Coming soon · ask us" and the collection page offers a quote. Each category's **collection image
+and description** (Products → Collections) are the single source for its photo and one-line text
+on the homepage, `/collections`, search and 404 — don't add per-template image/text overrides.
 
 Also: **Shop by business type** page `/pages/shop-by-business-type` (template `business-types`,
 section `fsg-business-types`), linked from `main-menu`.

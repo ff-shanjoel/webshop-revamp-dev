@@ -34,7 +34,7 @@
             {%- if hidden_handles contains c.handle -%}{%- continue -%}{%- endif -%}
             {%- if s.hide_empty and c.products_count == 0 -%}{%- continue -%}{%- endif -%}
             {%- assign shown_urls = shown_urls | append: c.url | append: '|' -%}
-            <li>{% render 'fsg-collection-tile', collection: c, title: child.title %}</li>
+            <li>{% render 'fsg-collection-tile', collection: c, title: child.title, prefer_image: true, show_text: true %}</li>
           {%- endfor -%}
         {%- endcapture -%}
         {%- if tiles != blank -%}

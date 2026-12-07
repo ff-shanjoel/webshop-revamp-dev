@@ -66,72 +66,56 @@
           "type": "collection",
           "settings": {
             "collection": "entrance-matting",
-            "title": "Entrance Matting",
-            "text": "Entrance, aluminium, modular, logo and rubber mats",
-            "image": "shopify://shop_images/fsc-entrance-matting-hotel-lobby.webp"
+            "title": "Entrance Matting"
           }
         },
         "c2": {
           "type": "collection",
           "settings": {
             "collection": "tactiles-accessibility",
-            "title": "Tactiles & Accessibility",
-            "text": "Tactile studs and strips, access ramps",
-            "image": "shopify://shop_images/fsc-tactile-indicators-public-building.webp"
+            "title": "Tactiles & Accessibility"
           }
         },
         "c3": {
           "type": "collection",
           "settings": {
             "collection": "trims",
-            "title": "Trims & Profiles",
-            "text": "Tile trims, stair nosings, thresholds, finishing profiles",
-            "image": "shopify://shop_images/fsc-tile-trims-bathroom.webp"
+            "title": "Trims & Profiles"
           }
         },
         "c4": {
           "type": "collection",
           "settings": {
             "collection": "movement-joints",
-            "title": "Movement Joints",
-            "text": "Expansion and floor joints, cover plates, retrofit joints",
-            "image": "shopify://shop_images/fsc-brass-floor-trims-terrazzo-lobby.webp"
+            "title": "Movement Joints"
           }
         },
         "c5": {
           "type": "collection",
           "settings": {
             "collection": "wall-corner-protection",
-            "title": "Wall & Corner Protection",
-            "text": "Corner guards, wall guards, crash rails, impact protection",
-            "image": "shopify://shop_images/fsc-wall-protection-hospital-corridor.webp"
+            "title": "Wall & Corner Protection"
           }
         },
         "c6": {
           "type": "collection",
           "settings": {
             "collection": "car-park-site-safety",
-            "title": "Car Park & Site Safety",
-            "text": "Wheel stops, barriers, bollards, anti-slip and hazard tapes",
-            "image": "shopify://shop_images/fsc-wheel-stops-car-park.webp"
+            "title": "Car Park & Site Safety"
           }
         },
         "c7": {
           "type": "collection",
           "settings": {
             "collection": "floor-finishes",
-            "title": "Floor Finishes",
-            "text": "Commercial flooring, sealers and coatings",
-            "image": "shopify://shop_images/fsc-wood-effect-flooring-restaurant.webp"
+            "title": "Floor Finishes"
           }
         },
         "c8": {
           "type": "collection",
           "settings": {
             "collection": "stock-clearance",
-            "title": "Stock Clearance",
-            "text": "Surplus stock, end-of-line products, special offers",
-            "image": "shopify://shop_images/fsc-warehouse-delivery-team.webp"
+            "title": "Stock Clearance"
           }
         }
       },

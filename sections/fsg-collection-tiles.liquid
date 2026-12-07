@@ -29,6 +29,10 @@
           if img == blank and c != blank
             assign img = c.image | default: c.products.first.featured_image
           endif
+          assign tile_text = block.settings.text
+          if tile_text == blank and c != blank
+            assign tile_text = c.description | strip_html | strip | truncatewords: 16
+          endif
         -%}
         <li class="fsg-rv" style="--fsg-rv-delay: {{ forloop.index0 | modulo: s.columns | times: 0.05 }}s" {{ block.shopify_attributes }}>
           <a href="{{ c.url | default: '#' }}" class="fsg-tile">
@@ -49,8 +53,8 @@
             </span>
             <span class="fsg-tile__body">
               <span class="fsg-tile__title">{{ title | default: 'Collection' }}</span>
-              {%- if block.settings.text != blank -%}
-                <span class="fsg-tile__text">{{ block.settings.text }}</span>
+              {%- if tile_text != blank -%}
+                <span class="fsg-tile__text">{{ tile_text | escape }}</span>
               {%- endif -%}
               {%- if s.show_count and c != blank -%}
                 {%- if c.products_count > 0 -%}
@@ -164,14 +168,14 @@
         {
           "type": "text",
           "id": "text",
-          "label": "Short description",
-          "info": "e.g. what the category includes. Optional."
+          "label": "Short description override",
+          "info": "Leave empty to use the collection's description (Products → Collections)."
         },
         {
           "type": "image_picker",
           "id": "image",
           "label": "Image override",
-          "info": "Defaults to the collection image, then its first product."
+          "info": "Leave empty to use the collection image (Products → Collections), then its first product."
         }
       ]
     }

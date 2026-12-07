@@ -51,7 +51,7 @@
               {%- if child.type != 'collection_link' or child.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
               {%- if tile_count >= s.browse_limit -%}{%- break -%}{%- endif -%}
               {%- assign tile_count = tile_count | plus: 1 -%}
-              <li>{% render 'fsg-collection-tile', collection: child.object, title: child.title %}</li>
+              <li>{% render 'fsg-collection-tile', collection: child.object, title: child.title, prefer_image: true %}</li>
             {%- endfor -%}
           {%- endfor -%}
         </ul>
