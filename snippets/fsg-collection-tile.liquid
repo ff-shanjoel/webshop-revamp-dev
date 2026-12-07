@@ -1,17 +1,29 @@
 {% comment %}
-  Collection tile with photo (first product photo, then the collection image) and product count.
-  Uses the .fsg-tile styles from fsg-sections.css.
+  Collection tile with photo and product count. Uses the .fsg-tile styles from fsg-sections.css.
+
+  Photo: by default the first product's photo, then the collection image (old collections have dated
+  images). With prefer_image, the collection image comes first — used for the main categories, whose
+  collection image is the same photo the homepage uses (set in Products → Collections).
 
   Accepts:
   - collection: {Object} collection
   - title: {String} title override (optional)
+  - prefer_image: {Boolean} use the collection image before the first product photo (optional)
+  - show_text: {Boolean} show the collection description as a short line (optional)
 
   Usage:
-  {% render 'fsg-collection-tile', collection: c %}
+  {% render 'fsg-collection-tile', collection: c, prefer_image: true, show_text: true %}
 {% endcomment %}
 {%- liquid
   assign tile_title = title | default: collection.title
-  assign img = collection.products.first.featured_image | default: collection.image
+  if prefer_image
+    assign img = collection.image | default: collection.products.first.featured_image
+  else
+    assign img = collection.products.first.featured_image | default: collection.image
+  endif
+  if show_text
+    assign tile_text = collection.description | strip_html | strip | truncatewords: 16
+  endif
 -%}
 <a href="{{ collection.url }}" class="fsg-tile">
   <span class="fsg-tile__media">
@@ -31,9 +43,16 @@
   </span>
   <span class="fsg-tile__body">
     <span class="fsg-tile__title">{{ tile_title | escape }}</span>
+    {%- if tile_text != blank -%}
+      <span class="fsg-tile__text">{{ tile_text | escape }}</span>
+    {%- endif -%}
     <span class="fsg-tile__count">
-      {{- collection.products_count }}
-      {% if collection.products_count == 1 %}product{% else %}products{% endif -%}
+      {%- if collection.products_count > 0 -%}
+        {{- collection.products_count }}
+        {% if collection.products_count == 1 %}product{% else %}products{% endif -%}
+      {%- else -%}
+        Coming soon · ask us
+      {%- endif -%}
     </span>
   </span>
   <span class="fsg-tile__arrow">{% render 'fsg-icon', icon: 'arrow-right', size: 16 %}</span>
