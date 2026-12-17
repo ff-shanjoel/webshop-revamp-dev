@@ -128,6 +128,10 @@
           data-min="{% if made_to_order %}{{ s.mto_min_days }}{% else %}{{ s.min_days }}{% endif %}"
           data-max="{% if made_to_order %}{{ s.mto_max_days }}{% else %}{{ s.max_days }}{% endif %}"
           data-cutoff="{{ s.cutoff_hour }}"
+          {%- if settings.fsg_closure_on and settings.fsg_closure_from != blank and settings.fsg_closure_to != blank %}
+            data-closed-from="{{ settings.fsg_closure_from | remove: '-' }}"
+            data-closed-to="{{ settings.fsg_closure_to | remove: '-' }}"
+          {%- endif %}
         >
           <span class="fsg-delivery__icon">{% render 'fsg-icon', icon: 'truck', size: 22 %}</span>
           <div class="fsg-delivery__body">
@@ -148,6 +152,7 @@
             {%- if s.delivery_note != blank -%}
               <p class="fsg-delivery__note">{{ s.delivery_note }}</p>
             {%- endif -%}
+            {% render 'fsg-closure', variant: 'product' %}
           </div>
         </div>
 

@@ -245,7 +245,25 @@
     }
   }
 
+  // Holiday closure notice: pick "before" or "during" wording by the visitor's date and
+  // hide it outside its dates (pages can be cached, so Liquid's date alone isn't enough).
+  function initClosure(scope) {
+    const d = new Date();
+    const today = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    scope.querySelectorAll('[data-fsg-closure]').forEach((box) => {
+      const start = parseInt(box.dataset.start, 10) || 0;
+      const from = parseInt(box.dataset.from, 10);
+      const end = parseInt(box.dataset.end, 10);
+      box.hidden = today < start || today > end;
+      const phase = today >= from ? 'during' : 'before';
+      box.querySelectorAll('[data-fsg-closure-phase]').forEach((msg) => {
+        msg.hidden = msg.dataset.fsgClosurePhase !== phase;
+      });
+    });
+  }
+
   function init(scope = document) {
+    initClosure(scope);
     initPolicy();
     initMega(scope);
     initDrawer(scope);

@@ -3,15 +3,34 @@
 (() => {
   const DAY_MS = 86400000;
 
+  // Holiday closure (Theme settings → FSG holiday closure), as YYYYMMDD numbers.
+  let closedFrom = 0;
+  let closedTo = 0;
+  const ymd = (d) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+
+  const isWeekday = (d) => d.getDay() !== 0 && d.getDay() !== 6;
+  // We dispatch Mon–Fri, but not during the holiday closure (couriers still deliver then).
+  const isDispatchDay = (d) => {
+    const n = ymd(d);
+    return isWeekday(d) && !(closedFrom && n >= closedFrom && n <= closedTo);
+  };
+
   // Adds n working days (Mon–Fri) to a date.
   function addWorkingDays(date, n) {
     const d = new Date(date);
     let added = 0;
     while (added < n) {
       d.setTime(d.getTime() + DAY_MS);
-      const day = d.getDay();
-      if (day !== 0 && day !== 6) added++;
+      if (isWeekday(d)) added++;
     }
+    return d;
+  }
+
+  // The next day we dispatch after a date.
+  function nextDispatchDay(date) {
+    const d = new Date(date);
+    do d.setTime(d.getTime() + DAY_MS);
+    while (!isDispatchDay(d));
     return d;
   }
 
@@ -27,14 +46,15 @@
     const range = box.querySelector('[data-fsg-delivery-range]');
     const cutoffLine = box.querySelector('[data-fsg-delivery-cutoff]');
     const countdown = box.querySelector('[data-fsg-countdown]');
+    closedFrom = parseInt(box.dataset.closedFrom, 10) || 0;
+    closedTo = parseInt(box.dataset.closedTo, 10) || 0;
 
     const render = () => {
       const now = new Date();
-      const day = now.getDay();
-      const workingDay = day !== 0 && day !== 6;
-      const beforeCutoff = workingDay && now.getHours() < cutoff;
-      // After the cut-off (or at the weekend) the order dispatches on the next working day.
-      const start = beforeCutoff ? now : addWorkingDays(now, 1);
+      const beforeCutoff = isDispatchDay(now) && now.getHours() < cutoff;
+      // After the cut-off, at the weekend or during the holiday closure, the order
+      // dispatches on the next dispatch day.
+      const start = beforeCutoff ? now : nextDispatchDay(now);
       const from = addWorkingDays(start, min);
       const to = addWorkingDays(start, max);
       const sameMonth = from.getMonth() === to.getMonth();
