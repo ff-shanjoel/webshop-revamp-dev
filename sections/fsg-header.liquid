@@ -12,6 +12,9 @@
 {%- endif -%}
 
 <div class="fsg fsg-header" data-fsg-header>
+  {%- comment -%} Holiday closure bar (Theme settings → FSG holiday closure) {%- endcomment -%}
+  {% render 'fsg-closure', variant: 'bar' %}
+
   {%- comment -%} Utility bar {%- endcomment -%}
   {%- assign messages = section.blocks | where: 'type', 'message' -%}
   {%- if messages.size > 0 or section.settings.util_menu != blank -%}

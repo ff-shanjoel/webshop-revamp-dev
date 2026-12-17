@@ -151,6 +151,7 @@ These live in Shopify, not in this repository:
 | Product descriptions | Products | `Lead time: X–Y working days` sets the delivery estimate; bold labels (e.g. **MATERIAL**) with the value on the next line become the specifications card |
 | Made-to-order products | Product tag `Logo Mats` | Shows the made-to-order message instead of stock delivery |
 | Checkout & customer accounts | Settings → Checkout → Customize | Logo, colours and font — not part of the theme |
+| Holiday closure notice | Theme settings → *FSG holiday closure* | Bar above the header, a notice on the cart page and in the product delivery box, and the product delivery dates skip the closed days. Set the first and last closed day (`YYYY-MM-DD`) and when the notice starts showing; it hides itself after the last closed day. Wording uses `[from]` `[to]` `[last]` (last dispatch day) `[reopen]` (first working day back). Defaults are set for Christmas 2026, so every theme picks them up; change them per theme in the editor. The checkout can't show it (not part of the theme). |
 
 ---
 
@@ -163,6 +164,7 @@ These live in Shopify, not in this repository:
 | `You are not authorized to use the CLI` | Use `theflooringspecialistgroup.myshopify.com`, or your account has no staff access. |
 | Local preview says `{"error":"unauthorized"}` | The CLI login expired. Stop `theme dev` (Ctrl+C), start it again and confirm the new code quickly. |
 | `EADDRINUSE 127.0.0.1:9292` | Another `theme dev` is still running. Stop it, or add `--port 9293`. |
+| Holiday closure bar doesn't show, or still shows | Check the dates in Theme settings → *FSG holiday closure*: they must be `YYYY-MM-DD`. It shows from *Show notice from* until the *Last closed day*, by the visitor's own date. |
 | My change disappeared after `git pull` | Someone edited the same file in the theme editor and `shopify[bot]` committed it. Resolve the merge; avoid editing the same thing in code and the editor at once. |
 
 ---
@@ -210,8 +212,8 @@ soon as possible after) they leave:
 
 | File | What it does |
 |---|---|
-| `fsg-theme.js` | Sticky header, mega menu, mobile drawer, scroll reveal, FAQ, policy tidy-up |
-| `fsg-product.js` | Product page: option steps → variant, gallery, delivery estimate, sticky add bar |
+| `fsg-theme.js` | Sticky header, mega menu, mobile drawer, scroll reveal, FAQ, policy tidy-up, holiday closure wording by date |
+| `fsg-product.js` | Product page: option steps → variant, gallery, delivery estimate (no dispatch during the holiday closure), sticky add bar |
 | `fsg-product-details.js` | Turns free-typed product descriptions into facts, specs and feature lists |
 
 #### 🖼️ Logos and icons — `assets/`
@@ -257,6 +259,7 @@ soon as possible after) they leave:
 | `fsg-filter-sidebar` | Collection page sidebar: categories + filters (slide-in panel on phones) |
 | `fsg-facets` | Filter + sort bar on the search results page |
 | `fsg-favicon` | Favicon and touch-icon tags |
+| `fsg-closure` | Holiday closure notice (`bar` in `fsg-header`, `cart` in `fsg-cart-steps`, `product` in `fsg-main-product`) from Theme settings → *FSG holiday closure* |
 
 #### 📄 Templates and settings
 
@@ -264,7 +267,7 @@ soon as possible after) they leave:
 |---|---|
 | `templates/*.json` | Page templates that use the `fsg-` sections |
 | `templates/gift_card.liquid` | Gift card page (standalone, redesigned) |
-| `config/settings_schema.json` | Dawn's settings + the **FSG design** group (colours, radius, font) |
+| `config/settings_schema.json` | Dawn's settings + the **FSG design** group (colours, radius, font) + the **FSG holiday closure** group |
 
 </details>
 
@@ -294,7 +297,7 @@ or `master`.
 | File | What we changed | On conflict |
 |---|---|---|
 | `layout/theme.liquid` | 4 hooks: `{% render 'fsg-favicon' %}` (replaces Dawn's favicon block), `fsg-theme.js` after `global.js`, `fsg-tokens` + `fsg-base.css` + `fsg-sections.css` after `base.css` | Take Dawn's new file, re-add the 4 hooks |
-| `config/settings_schema.json` | **FSG design** group appended at the end | Take Dawn's file, append the group again |
+| `config/settings_schema.json` | **FSG design** and **FSG holiday closure** groups appended at the end | Take Dawn's file, append both groups again |
 | `config/settings_data.json` | Store's theme settings (written by Shopify) | **Keep ours** |
 | `sections/header-group.json`, `footer-group.json` | Use `fsg-header` / `fsg-footer` | **Keep ours** |
 | `templates/*.json` | Use our `fsg-` sections | **Keep ours** |

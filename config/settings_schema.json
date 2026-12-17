@@ -1556,5 +1556,85 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "FSG holiday closure",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shows a notice in a bar above the header, on the cart page and in the product delivery box. The product delivery dates also skip the closed days. The notice hides itself after the last closed day."
+      },
+      {
+        "type": "checkbox",
+        "id": "fsg_closure_on",
+        "label": "Show holiday closure notice",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_from",
+        "label": "First closed day",
+        "info": "YYYY-MM-DD",
+        "default": "2026-12-19"
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_to",
+        "label": "Last closed day",
+        "info": "YYYY-MM-DD",
+        "default": "2027-01-03"
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_show_from",
+        "label": "Show notice from",
+        "info": "YYYY-MM-DD. Leave empty to show it straight away.",
+        "default": "2026-12-01"
+      },
+      {
+        "type": "header",
+        "content": "Wording"
+      },
+      {
+        "type": "paragraph",
+        "content": "Use [from], [to], [last] (last dispatch day) and [reopen] (first working day back). They fill in from the dates above."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_bar_before_title",
+        "label": "Top bar, before the break: bold part",
+        "default": "Christmas break [from] – [to]."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_bar_before_text",
+        "label": "Top bar, before the break: text",
+        "default": "Last dispatch [last]. Orders after that ship from [reopen]."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_bar_during_title",
+        "label": "Top bar, during the break: bold part",
+        "default": "We're closed for Christmas until [to]."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_bar_during_text",
+        "label": "Top bar, during the break: text",
+        "default": "You can still order online. Orders ship from [reopen]."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_cart_title",
+        "label": "Cart and product page: bold part",
+        "default": "Christmas break [from] – [to]."
+      },
+      {
+        "type": "text",
+        "id": "fsg_closure_cart_text",
+        "label": "Cart and product page: text",
+        "default": "Orders placed after [last] are dispatched from [reopen], then delivered in 2–3 working days."
+      }
+    ]
   }
 ]

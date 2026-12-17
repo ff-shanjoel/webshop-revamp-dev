@@ -1648,3 +1648,77 @@ main .shopify-policy__container.fsg-policy {
 }
 
 /* Shop all link in the category bar */
+
+/* ==========================================================================
+   Holiday closure notice (snippets/fsg-closure.liquid)
+   ========================================================================== */
+.fsg-closure[hidden],
+.fsg-closure__msg[hidden] {
+  display: none;
+}
+.fsg-closure--bar {
+  background: var(--fsg-accent);
+  color: var(--fsg-white);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.fsg-closure--bar .fsg-closure__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  text-align: center;
+}
+.fsg-closure--bar .fsg-icon {
+  flex: none;
+}
+.fsg-closure__text {
+  margin: 0;
+}
+.fsg-closure__text strong {
+  font-weight: 700;
+}
+.fsg-closure--cart,
+.fsg-closure--product {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--fsg-mist);
+  border: 1px solid var(--fsg-line);
+  border-left: 4px solid var(--fsg-accent);
+  border-radius: var(--fsg-radius);
+  color: var(--fsg-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fsg-closure--cart {
+  padding: 14px 18px;
+  margin: 0 0 24px;
+}
+.fsg-closure--product {
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.fsg-closure__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--fsg-accent);
+  margin-top: 1px;
+}
+.fsg-closure--cart .fsg-closure__text span,
+.fsg-closure--product .fsg-closure__text span {
+  color: var(--fsg-ink-2);
+}
+@media (max-width: 749px) {
+  .fsg-closure--bar {
+    font-size: 12.5px;
+  }
+  .fsg-closure--bar .fsg-closure__inner {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
